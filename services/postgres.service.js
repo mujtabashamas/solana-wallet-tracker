@@ -101,6 +101,7 @@ const connectPostgres = async () => {
   try {
     await createDatabaseIfNotExists();
     await AppDataSource.initialize();
+    return AppDataSource;
   } catch (err) {
     console.error('PostgreSQL Connection Error:', err);
     process.exit(1);

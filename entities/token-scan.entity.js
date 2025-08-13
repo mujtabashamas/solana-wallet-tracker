@@ -6,17 +6,17 @@ module.exports = new EntitySchema({
   columns: {
     id: { primary: true, type: 'uuid', generated: 'uuid' },
     // Core identifiers
-    tokenAddress: { type: 'varchar', nullable: false, unique: true, comment: 'Token mint address' },
-    bundleData: { type: 'jsonb', nullable: true, default: null },
-    trackedWallets: { type: 'jsonb', nullable: true, default: null },
-    kolWallets: { type: 'jsonb', nullable: true, default: null },
-    whaleWallets: { type: 'jsonb', nullable: true, default: null },
-    freshWallets: { type: 'jsonb', nullable: true, default: null },
-    topHolderWallets: { type: 'jsonb', nullable: true, default: null },
-    earlyBuyerWallets: { type: 'jsonb', nullable: true, default: null },
-    devTokensHistory: { type: 'jsonb', nullable: true, default: null },
-    similarTokens: { type: 'jsonb', nullable: true, default: null },
-    updatedAt: { type: 'timestamp', default: () => 'CURRENT_TIMESTAMP', onUpdate: 'CURRENT_TIMESTAMP' },
+    token_address: { type: 'varchar', nullable: false, unique: true, comment: 'Token mint address' },
+    bundle_data: { type: 'jsonb', nullable: true, default: null },
+    tracked_wallets: { type: 'jsonb', nullable: true, default: null },
+    kol_wallets: { type: 'jsonb', nullable: true, default: null },
+    whale_wallets: { type: 'jsonb', nullable: true, default: null },
+    fresh_wallets: { type: 'jsonb', nullable: true, default: null },
+    top_holder_wallets: { type: 'jsonb', nullable: true, default: null },
+    early_buyer_wallets: { type: 'jsonb', nullable: true, default: null },
+    dev_tokens_history: { type: 'jsonb', nullable: true, default: null },
+    similar_tokens: { type: 'jsonb', nullable: true, default: null },
+    updated_at: { type: 'timestamp', default: () => 'CURRENT_TIMESTAMP', onUpdate: 'CURRENT_TIMESTAMP' },
   },
   relations: {
     token: {
@@ -27,38 +27,38 @@ module.exports = new EntitySchema({
   },
   indices: [
     // Core lookup - CRITICAL
-    { name: 'IDX_TOKEN_SCAN_ADDRESS', columns: ['tokenAddress'] },
+    { name: 'IDX_TOKEN_SCAN_ADDRESS', columns: ['token_address'] },
 
     // Time-based queries for cache invalidation and updates
-    { name: 'IDX_TOKEN_SCAN_UPDATED_AT', columns: ['updatedAt'] },
+    { name: 'IDX_TOKEN_SCAN_UPDATED_AT', columns: ['updated_at'] },
 
     // JSONB indices for complex queries (if supported by your PostgreSQL version)
     // These are partial indices for better performance on large JSONB fields
     {
       name: 'IDX_TOKEN_SCAN_HAS_BUNDLE_DATA',
-      columns: ['tokenAddress'],
+      columns: ['token_address'],
       where: "bundle_data IS NOT NULL"
     },
     {
       name: 'IDX_TOKEN_SCAN_HAS_KOL_WALLETS',
-      columns: ['tokenAddress'],
+      columns: ['token_address'],
       where: "kol_wallets IS NOT NULL"
     },
     {
       name: 'IDX_TOKEN_SCAN_HAS_WHALE_WALLETS',
-      columns: ['tokenAddress'],
+      columns: ['token_address'],
       where: "whale_wallets IS NOT NULL"
     },
     {
       name: 'IDX_TOKEN_SCAN_HAS_TRACKED_WALLETS',
-      columns: ['tokenAddress'],
+      columns: ['token_address'],
       where: "tracked_wallets IS NOT NULL"
     },
 
     // Composite index for recent scan lookups
     {
       name: 'IDX_TOKEN_SCAN_RECENT',
-      columns: ['tokenAddress', 'updatedAt']
+      columns: ['token_address', 'updated_at']
     }
   ]
 });

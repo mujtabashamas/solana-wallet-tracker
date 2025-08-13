@@ -18,27 +18,13 @@ module.exports = new EntitySchema({
       unique: true,
       comment: 'Full wallet address'
     },
-    walletAddressShort: {
-      type: 'varchar',
-      length: 20,
-      nullable: true,
-      comment: 'Shortened wallet address for display'
-    },
+
     username: {
       type: 'varchar',
       length: 100,
       nullable: false
     },
-    twitterHandle: {
-      type: 'varchar',
-      length: 100,
-      nullable: true
-    },
-    telegramHandle: {
-      type: 'varchar',
-      length: 100,
-      nullable: true
-    },
+
 
     // Profile information
     profileImageUrl: {
@@ -168,13 +154,7 @@ module.exports = new EntitySchema({
       nullable: true,
       comment: 'Top token multiplier (e.g., 29.75 for 29.75x)'
     },
-    topTokenChain: {
-      type: 'varchar',
-      length: 50,
-      nullable: true,
-      default: 'solana',
-      comment: 'Blockchain of top performing token'
-    },
+
 
     // Social media flags
     hasTwitter: {
@@ -184,14 +164,6 @@ module.exports = new EntitySchema({
     hasTelegram: {
       type: 'boolean',
       default: false
-    },
-
-    // Data source and metadata
-    leaderboardType: {
-      type: 'enum',
-      enum: ['kolscan', 'dexcheck', 'other'],
-      default: 'other',
-      comment: 'Source platform for the data'
     },
 
     // Status and activity
@@ -227,15 +199,7 @@ module.exports = new EntitySchema({
       columns: ['username']
     },
 
-    // Social media lookups
-    {
-      name: 'IDX_KOLS_TWITTER_HANDLE',
-      columns: ['twitterHandle']
-    },
-    {
-      name: 'IDX_KOLS_TELEGRAM_HANDLE',
-      columns: ['telegramHandle']
-    },
+
 
     // Ranking and performance - CRITICAL for leaderboards
     {
@@ -275,10 +239,6 @@ module.exports = new EntitySchema({
 
     // Status and filtering
     {
-      name: 'IDX_KOLS_LEADERBOARD_TYPE',
-      columns: ['leaderboardType']
-    },
-    {
       name: 'IDX_KOLS_ACTIVE_STATUS',
       columns: ['isActive', 'lastActivityDate']
     },
@@ -312,10 +272,6 @@ module.exports = new EntitySchema({
     },
 
     // Composite indices for leaderboard queries
-    {
-      name: 'IDX_KOLS_LEADERBOARD_PERFORMANCE',
-      columns: ['leaderboardType', 'rank', 'totalProfitUsd', 'hitRate']
-    },
     {
       name: 'IDX_KOLS_ACTIVE_BY_PROFIT',
       columns: ['isActive', 'totalProfitUsd', 'rank']
